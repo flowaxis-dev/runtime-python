@@ -16,12 +16,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+  consumer:
+    if: startsWith(github.base_ref, 'release/')
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: flowaxis-dev/core/.github/workflows/feature.yml@d0b7aeb57c82f740510f7269b5f149285ee2e15f
+    with:
+      fixture: examples/basic
   review:
     permissions:
       contents: read
     uses: flowaxis-dev/core/.github/workflows/review.yml@bbdd46c9221f880af120981e6497086af686b534
   flowaxis-merge:
-    needs: [check, review]
+    needs: [check, review, consumer]
     if: always()
     permissions: {}
     runs-on: ubuntu-24.04
@@ -33,7 +41,9 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os
-          expected = dict.fromkeys(["check","review"], "success")
+          expected = dict.fromkeys(["check","review","consumer"], "success")
+          if os.environ["GITHUB_BASE_REF"] == "main":
+              expected["consumer"] = "skipped"
           actual = {name: job["result"] for name, job in json.loads(os.environ["RESULTS"]).items()}
           if actual != expected:
               raise SystemExit(f"Unexpected results {actual}")
