@@ -7,3 +7,5 @@ Initial preview on feature/offline-adapter for release/0.1.0. Two package tests 
 Core candidate · Use separate build and test jobs with Python 3.12. The default runs both. Build writes a fixed-metadata, stored ZIP with handler.py only. Require passing tests and compare bytes independently before any reuse. Dependencies remain unsupported.
 
 External consumer pilot pins Core d0b7aeb57c82f740510f7269b5f149285ee2e15f for push and PR. Compare both candidate hashes against a fresh package from the exact Git blob. No deployment or artifact upload.
+
+Core 2af7fd5fd42ef85bd8a59a4e9867cce66e786b18 pilot on push and PR. Compare the fixed-metadata Python ZIP with independent local bytes. The reviewer signs outside CI. No deployment or upload.
