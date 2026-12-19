@@ -8,4 +8,4 @@ python -m unittest discover -s tests -v
 
 Package tests exercise a valid handler, missing input and zero-test rejection. See [progress](docs/progress.md) and [roadmap](roadmap.md).
 
-Core candidate · Use separate build and test jobs with Python 3.12. The default runs both. Build writes a fixed-metadata, stored ZIP with handler.py only. Require passing tests and compare bytes independently before any reuse. Dependencies remain unsupported.
+Core candidate - Use separate build and test jobs with Python 3.12. The default runs both. Build writes a fixed-metadata, stored ZIP with handler.py only. Require passing tests and compare bytes independently before any reuse. Dependencies remain unsupported.
