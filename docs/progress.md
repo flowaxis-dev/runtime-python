@@ -3,3 +3,5 @@
 ## 2026-12-19
 
 Initial preview on feature/offline-adapter for release/0.1.0. Two package tests exercise a valid handler, missing input and zero-test rejection. See the [PR and checks](https://github.com/flowaxis-dev/runtime-python/pulls?q=is%3Apr+head%3Afeature%2Foffline-adapter) for the reviewed revision. Qualify pinned Python runtimes, dependency locks and a Core contract before routing consumers. No live operations.
+
+Core candidate · Use separate build and test jobs with Python 3.12. The default runs both. Build writes a fixed-metadata, stored ZIP with handler.py only. Require passing tests and compare bytes independently before any reuse. Dependencies remain unsupported.
