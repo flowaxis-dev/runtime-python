@@ -11,3 +11,7 @@ External consumer pilot pins Core d0b7aeb57c82f740510f7269b5f149285ee2e15f for p
 Core 2af7fd5fd42ef85bd8a59a4e9867cce66e786b18 pilot on push and PR. Compare the fixed-metadata Python ZIP with independent local bytes. The reviewer signs outside CI. No deployment or upload.
 
 Requalify push and PR at Core 2e902953d1596829cfc740afa7e42e0c2534695a. The updated compatibility matrix includes simulated Python delivery. Evidence from earlier pilots cannot authorize reuse.
+
+## 2026-12-26 · Core pin
+
+The Core reusable workflows in this repository are pinned to the commit of v2.1.0, `f1f4c97c6bd4cab9e2c6f4884ad33e305330a731`. Verified by the pull request checks only. No cloud qualification.
