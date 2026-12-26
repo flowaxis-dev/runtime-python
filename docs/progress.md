@@ -15,3 +15,7 @@ Requalify push and PR at Core 2e902953d1596829cfc740afa7e42e0c2534695a. The upda
 ## 2026-12-26 · Core pin
 
 The Core reusable workflows in this repository are pinned to the commit of v2.1.0, `f1f4c97c6bd4cab9e2c6f4884ad33e305330a731`. Verified by the pull request checks only. No cloud qualification.
+
+## 2026-12-26 · Release flow
+
+`release-flow.yml` calls the flow of Core `v2.1.0`: it opens the pull requests from a change to `release/X.Y.Z` and from there to `main`, and the merge into `main` creates the tag. People only merge. The first tag of the flow in this repository is `v1.0.1`. No library code changed.
